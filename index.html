@@ -77,6 +77,14 @@ nav a:hover,nav a:focus-visible{border-color:#000;background:var(--hy);color:#11
 .stat b{display:block;font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:clamp(44px,6vw,70px);line-height:1;color:var(--hr);-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000}
 .stat span{font-weight:700}
 
+/* ticker */
+.ticker{background:#111;border-bottom:5px solid #000;overflow:hidden;padding:12px 0;white-space:nowrap}
+.ticker div{display:inline-flex;gap:28px;padding-right:28px;animation:tick 38s linear infinite}
+.ticker span{font-family:Bangers,Impact,sans-serif;font-size:26px;color:#ffd23f}
+.ticker span:nth-child(3n+2){color:#1fb5e9}.ticker span:nth-child(3n){color:#ff6a5c}
+.ticker i{color:#fff;font-style:normal;font-family:Bangers,Impact,sans-serif;font-size:26px}
+@keyframes tick{to{transform:translateX(-100%)}}
+
 /* section heads */
 .head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
 .head h2{font-size:clamp(46px,7vw,88px);color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:5px 5px 0 #000}
@@ -243,6 +251,8 @@ footer button{margin-top:12px;font-family:Bangers,Impact,sans-serif;font-size:20
       </div>
     </div>
   </section>
+
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 
   <section class="band cy dots" id="missions">
     <div>
@@ -504,6 +514,12 @@ footer button{margin-top:12px;font-family:Bangers,Impact,sans-serif;font-size:20
       <div class="pwh"><svg viewBox="0 0 52 52" aria-hidden="true">${PICONS[p.icon](p.col)}</svg><h3>${esc(p.name)}<small>${esc(p.sub)}</small></h3></div>
       <ul class="chips">${p.items.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
     </article>`).join("");
+
+  // ticker
+  const TICK = ["Whisper Well", "7 hackathon wins", "PyTorch", "Vision Language Models", "React Native", "GNN flood forecasting", "FastAPI", "Interpretable AI", "Spring Boot", "Alibaba Cloud finalist", "Founder & CEO, Norvane", "Athens GIS exchange", "LangGraph", "Supabase"];
+  const row = TICK.map(t => `<span>${esc(t)}</span><i>★</i>`).join("");
+  document.getElementById("tick").innerHTML = row;
+  document.querySelector(".ticker").insertAdjacentHTML("beforeend", `<div>${row}</div>`);
 
   // photo log scroller
   const logs = document.getElementById("logs");
