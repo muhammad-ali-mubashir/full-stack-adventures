@@ -55,6 +55,8 @@ img{max-width:100%;display:block}
 #intro.out #enter{opacity:0;animation:none}
 @keyframes enterin{from{opacity:0;transform:scale(.3) rotate(-8deg)}}
 @keyframes nudge{50%{transform:scale(1.07) rotate(-2deg)}}
+.rp{flex:none;font-family:Bangers,Impact,sans-serif;font-size:18px;min-height:44px;padding:6px 12px;border:3px solid #000;background:var(--hy);color:#111;box-shadow:3px 3px 0 #000;cursor:pointer;transition:rotate .15s,translate .15s}
+.rp:hover,.rp:focus-visible{rotate:-3deg;translate:-2px -2px;outline:none}
 #intro.go .ip{animation:slam .5s cubic-bezier(.2,1.6,.4,1) forwards}
 #intro.go .p1{animation-delay:.1s}#intro.go .p2{animation-delay:.55s}#intro.go .p3{animation-delay:1s}#intro.go .p4{animation-delay:1.45s}
 #intro.go .rays{animation:spin 6s linear infinite}
@@ -295,6 +297,7 @@ html.anim [data-r].in{opacity:1;transform:none}
       <a href="#powers">Powers</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button type="button" class="rp" id="replay2">Replay intro</button>
   </div>
 </header>
 
@@ -480,6 +483,7 @@ html.anim [data-r].in{opacity:1;transform:none}
 <footer>
   <div class="bang">To be continued…</div>
   <p>© 2026 M. Ali Mubashir · Issue #1</p>
+  <button type="button" id="replay">Replay the opening</button>
 </footer>
 
 <script>
@@ -728,6 +732,12 @@ html.anim [data-r].in{opacity:1;transform:none}
   document.getElementById("curl").addEventListener("click", endIntro);
   document.getElementById("skip").addEventListener("click", endIntro);
   addEventListener("keydown", e => { if (e.key === "Escape" && !intro.hidden) endIntro(); });
+  const replay = () => {
+    scrollTo({ top: 0 });
+    document.querySelectorAll("[data-r].in").forEach(el => el.classList.remove("in"));
+    playIntro();
+  };
+  document.querySelectorAll("#replay,#replay2").forEach(b => { if (reduce) b.hidden = true; else b.addEventListener("click", replay); });
 
   if (reduce) { intro.hidden = true; } else { playIntro(); }
 }
