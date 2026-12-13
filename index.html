@@ -131,6 +131,20 @@ figcaption{font-weight:700;font-size:14px;background:#fff;color:#111;border:3px 
 .quest p{margin:0;flex:1}
 .quests .quest:nth-child(3n+1){rotate:-.7deg}.quests .quest:nth-child(3n+2){rotate:.5deg}.quests .quest:nth-child(3n){rotate:-.3deg}
 
+/* wins */
+.wins{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.seven{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:440px;width:100%;margin:auto}
+.seven .burst{position:absolute;inset:0;animation:spin 18s linear infinite}
+.seven .num{position:relative;font-family:Bangers,Impact,sans-serif;font-size:clamp(130px,20vw,240px);line-height:.9;color:#ffd23f;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:10px 10px 0 #000}
+.seven .lab{position:absolute;bottom:14%;background:#111;color:#fff;font-family:Bangers,Impact,sans-serif;font-size:clamp(22px,2.6vw,32px);padding:4px 16px;rotate:-3deg;border:3px solid #000}
+.trophies{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.trophies ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.trophies li{padding:12px 16px;display:flex;gap:12px;align-items:center}
+.trophies li svg{width:44px;height:44px;flex:none}
+.trophies li b{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:24px;display:block;line-height:1.1}
+.trophies li span{font-size:15px;font-weight:700;opacity:.8}
+.trophies .ph{aspect-ratio:317/377}
+
 </style>
 </head>
 <body>
@@ -214,6 +228,26 @@ figcaption{font-weight:700;font-size:14px;background:#fff;color:#111;border:3px 
         <p class="cap">Projects built end to end. One of them now runs at a real animal shelter.</p>
       </div>
       <div class="quests" id="qs"></div>
+    </div>
+  </section>
+
+  <section class="band yel dots" id="wins">
+    <div>
+      <div class="head" data-r="left">
+        <h2>Hall of victories</h2>
+        <p class="cap">Seven hackathon wins, plus a place in the finals of the Alibaba Cloud hackathon.</p>
+      </div>
+      <div class="wins">
+        <div class="seven" data-r="zoom">
+          <svg class="burst" viewBox="0 0 200 200" aria-hidden="true"><polygon points="100,4 116,52 160,20 150,72 198,74 160,104 194,140 144,140 150,192 112,160 92,198 78,152 32,180 46,132 2,118 44,94 12,54 62,60 58,10 90,50" fill="#ef3b3b" stroke="#000" stroke-width="5" stroke-linejoin="round"/></svg>
+          <span class="num">7</span>
+          <span class="lab">Hackathon wins</span>
+        </div>
+        <div class="trophies">
+          <ul id="tr"></ul>
+          <figure data-r="right"><div class="ph"><img src="media/wins.jpg" alt="Certificates: DevFest winner, Future AI Global Hackathon 2026 first place and YSHacks 2026 participation" loading="lazy"></div><figcaption>Some of the paperwork</figcaption></figure>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -302,6 +336,15 @@ figcaption{font-weight:700;font-size:14px;background:#fff;color:#111;border:3px 
       <div class="qh"><h3>${esc(q.name)}</h3><span class="when">${esc(q.when)}</span></div>
       <p>${esc(q.text)}</p>${tags(q.tags)}
     </article>`).join("");
+
+  const CUP = c => `<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M12 6 H32 V18 C32 26 26 30 22 30 C18 30 12 26 12 18 Z" fill="${c}" stroke="#000" stroke-width="3"/><path d="M12 10 H5 C5 18 9 20 12 20 M32 10 H39 C39 18 35 20 32 20" fill="none" stroke="#000" stroke-width="3"/><rect x="19" y="30" width="6" height="6" fill="#000"/><rect x="12" y="36" width="20" height="5" fill="${c}" stroke="#000" stroke-width="3"/></svg>`;
+  const WINS = [
+    { t: "NASCON", s: "Hackathon winner", c: "#ffd23f" },
+    { t: "Future AI Global Hackathon 2026", s: "1st place", c: "#ffd23f" },
+    { t: "DevFest 2026", s: "Winner, front-end", c: "#ffd23f" },
+    { t: "Alibaba Cloud hackathon", s: "Finalist", c: "#1fb5e9" }
+  ];
+  document.getElementById("tr").innerHTML = WINS.map((w, i) => `<li class="panel" data-r="left" style="transition-delay:${i * 0.12}s">${CUP(w.c)}<div><b>${esc(w.t)}</b><span>${esc(w.s)}</span></div></li>`).join("");
 
 }
 </script>
