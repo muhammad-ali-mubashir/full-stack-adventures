@@ -122,6 +122,15 @@ figcaption{font-weight:700;font-size:14px;background:#fff;color:#111;border:3px 
 .files .file:nth-child(odd){rotate:-.6deg}.files .file:nth-child(even){rotate:.6deg}
 .stamp{position:absolute;top:14px;right:18px;font-family:Bangers,Impact,sans-serif;font-size:20px;color:var(--red-ink);border:3px solid currentColor;padding:2px 10px;rotate:8deg;opacity:.9}
 
+/* projects */
+.quests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px}
+.quest{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px}
+.quest .qh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.quest h3{font-size:32px}
+.quest .when{font-weight:700;font-size:14px;opacity:.75}
+.quest p{margin:0;flex:1}
+.quests .quest:nth-child(3n+1){rotate:-.7deg}.quests .quest:nth-child(3n+2){rotate:.5deg}.quests .quest:nth-child(3n){rotate:-.3deg}
+
 </style>
 </head>
 <body>
@@ -197,6 +206,16 @@ figcaption{font-weight:700;font-size:14px;background:#fff;color:#111;border:3px 
       <div class="files" id="fs"></div>
     </div>
   </section>
+
+  <section class="band red dots" id="projects">
+    <div>
+      <div class="head" data-r="left">
+        <h2>Side quests</h2>
+        <p class="cap">Projects built end to end. One of them now runs at a real animal shelter.</p>
+      </div>
+      <div class="quests" id="qs"></div>
+    </div>
+  </section>
 </main>
 <script>
 {
@@ -268,6 +287,20 @@ figcaption{font-weight:700;font-size:14px;background:#fff;color:#111;border:3px 
       <span class="date">${esc(f.date)}</span><span class="stamp">${esc(f.stamp)}</span>
       <svg class="ic" viewBox="0 0 84 84" aria-hidden="true">${ICON[f.icon]}</svg>
       <div><h3>${esc(f.role)}</h3><div class="org">${esc(f.org)}</div>${pts(f.pts)}${tags(f.tags)}</div>
+    </article>`).join("");
+
+  const QUESTS = [
+    { name: "DermaLens", when: "Feb – May 2026", text: "Mobile app that classifies skin disorders: an OpenCV + PyTorch model packaged as TensorFlow Lite, behind a Flutter, Express and Supabase app.", tags: ["Flutter", "PyTorch", "TF Lite", "Supabase"] },
+    { name: "StraySense", when: "Jan – May 2025", text: "Platform connecting stray animals with adopters and shelters, with reporting, adoption management and vaccination tracking. Deployed at a shelter in Rawalpindi.", tags: ["React", "Node.js", "SQL Server"] },
+    { name: "NUST Markaz", when: "Nov 2025 – Feb 2026", text: "Co-founded and led a centralised campus mobile app for NUST students, built with SEECS faculty.", tags: ["FastAPI", "React", "Docker", "RBAC"] },
+    { name: "Venture Alpha Engine", when: "Sep – Dec 2025", text: "Data pipeline over 500,000+ startup records with in-depth EDA, an ML model and an interactive investor dashboard on startup trends.", tags: ["Pandas", "ML", "Dashboards"] },
+    { name: "Anti-Ticket Scalping Sentinel", when: "Dec 2025 – Feb 2026", text: "Distributed simulation that detects coordinated scalping bots using behavioural analysis, collaborative anomaly detection and a modified Bully algorithm for consensus.", tags: ["Distributed systems", "Anomaly detection"] }
+  ];
+
+  document.getElementById("qs").innerHTML = QUESTS.map((q, i) => `
+    <article class="panel quest" data-r="${["left", "", "right"][i % 3]}">
+      <div class="qh"><h3>${esc(q.name)}</h3><span class="when">${esc(q.when)}</span></div>
+      <p>${esc(q.text)}</p>${tags(q.tags)}
     </article>`).join("");
 
 }
