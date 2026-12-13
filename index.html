@@ -174,6 +174,20 @@ figcaption{font-weight:700;font-size:14px;background:#fff;color:#111;border:3px 
 .heart .panel h4{font-size:26px;margin-bottom:4px}
 .heart .panel p{margin:0}
 
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:center}
+.contact h2{font-size:clamp(52px,9vw,112px);color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:6px 6px 0 #000;rotate:-2deg}
+.contact p{font-size:20px;font-weight:700;max-width:48ch}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.mail{margin-top:18px;font-weight:700;font-size:18px}
+.signal svg{width:100%;height:auto;display:block}
+.signal .beam{animation:beam 2.4s ease-in-out infinite;transform-origin:170px 250px}
+@keyframes beam{50%{opacity:.6;transform:rotate(-3deg)}}
+footer{background:#111;color:#fff;padding:28px max(5vw,16px);text-align:center}
+footer .bang{font-size:clamp(30px,4vw,44px);color:#ffd23f}
+footer p{margin:6px 0 0;font-size:14px;opacity:.85}
+footer button{margin-top:12px;font-family:Bangers,Impact,sans-serif;font-size:20px;min-height:44px;padding:6px 16px;background:#ffd23f;color:#111;border:3px solid #fff;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -340,7 +354,40 @@ figcaption{font-weight:700;font-size:14px;background:#fff;color:#111;border:3px 
       </div>
     </div>
   </section>
+
+  <section class="band yel dots" id="contact">
+    <div class="contact">
+      <div data-r="left">
+        <h2>Send the signal!</h2>
+        <p>Open to software engineering, ML engineering and AI research roles: internships now, full-time from June 2027.</p>
+        <div class="links">
+          <a class="btn hot" href="mailto:alimubashirprof@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/muhammad-ali-9771b3287" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/muhammad-ali-mubashir" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="mail">alimubashirprof@gmail.com</p>
+      </div>
+      <div class="signal" data-r="right">
+        <svg viewBox="0 0 360 300" role="img" aria-label="Comic drawing of a searchlight beaming a code-bracket signal into the night sky">
+          <rect x="4" y="4" width="352" height="292" fill="#1b1a2e" stroke="#000" stroke-width="6"/>
+          <g fill="#fff"><circle cx="40" cy="40" r="2.5"/><circle cx="90" cy="24" r="2"/><circle cx="320" cy="34" r="2.5"/><circle cx="300" cy="150" r="2"/><circle cx="30" cy="140" r="2"/><circle cx="120" cy="90" r="1.8"/></g>
+          <g class="beam"><polygon points="150,250 190,250 340,40 200,20" fill="#ffd23f" opacity=".35"/>
+          <ellipse cx="270" cy="62" rx="70" ry="46" fill="#ffd23f" stroke="#000" stroke-width="4"/>
+          <text x="270" y="80" text-anchor="middle" font-family="Bangers,Impact" font-size="50" fill="#111">&lt;/&gt;</text></g>
+          <rect x="4" y="250" width="352" height="46" fill="#2b2f36" stroke="#000" stroke-width="5"/>
+          <g transform="rotate(-34 170 240)"><rect x="140" y="222" width="70" height="40" rx="6" fill="#cfd6dc" stroke="#000" stroke-width="4"/><ellipse cx="210" cy="242" rx="10" ry="22" fill="#ffd23f" stroke="#000" stroke-width="4"/></g>
+          <rect x="150" y="256" width="44" height="20" fill="#7d8790" stroke="#000" stroke-width="4"/>
+        </svg>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="bang">To be continued…</div>
+  <p>© 2026 M. Ali Mubashir · Issue #1</p>
+</footer>
+
 <script>
 {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
