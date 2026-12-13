@@ -61,6 +61,18 @@ img{max-width:100%;display:block}
 #intro.go .ititle{animation:titlein .7s cubic-bezier(.2,1.5,.4,1) 2.15s forwards}
 #intro.go .flash{animation:flash .5s ease-out 2.1s}
 #intro.go .p3 .boomtext{animation:shake .35s 1.4s 3}
+/* page turn: the intro page peels from the bottom-right corner and folds over (driven by JS clip-paths) */
+#intro.out{pointer-events:none}
+#pagefold{position:fixed;inset:0;z-index:101;pointer-events:none;display:none;filter:drop-shadow(-10px -10px 14px rgba(0,0,0,.4))}
+#pageback{position:absolute;inset:0;clip-path:polygon(0 0,0 0,0 0)}
+#pageshade{position:fixed;inset:0;z-index:99;pointer-events:none;display:none}
+#pagefold.turn,#pageshade.turn{display:block}
+/* dog-ear corner that peeks once the page is ready to turn */
+#intro .curl{position:absolute;right:0;bottom:0;z-index:5;width:0;height:0;border:0;padding:0;cursor:pointer;background:linear-gradient(315deg,#15181c 0 49%,#000 49% 51%,#fff 51%,#efe6cc 72%,#cfc4a4);box-shadow:-6px -6px 14px rgba(0,0,0,.35);transition:width .25s,height .25s}
+#intro.ready .curl{width:72px;height:72px;animation:peek 1.6s ease-in-out .6s infinite}
+#intro.ready .curl:hover,#intro.ready .curl:focus-visible{width:120px;height:120px;animation:none;outline:none}
+#intro.out .curl{width:0;height:0;animation:none}
+@keyframes peek{50%{width:96px;height:96px}}
 @keyframes slam{0%{opacity:0;transform:scale(1.8) rotate(-6deg)}60%{opacity:1;transform:scale(.94) rotate(1deg)}100%{opacity:1;transform:none}}
 @keyframes titlein{0%{opacity:0;transform:scale(3) rotate(10deg)}70%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:none}}
 @keyframes flash{0%{opacity:.9}100%{opacity:0}}
@@ -265,7 +277,10 @@ html.anim [data-r].in{opacity:1;transform:none}
   </div>
   <button id="skip" type="button">Skip intro</button>
   <button id="enter" type="button">Turn the page!</button>
+  <button class="curl" id="curl" type="button" aria-label="Turn the page" tabindex="-1"></button>
 </div>
+<div id="pageshade" aria-hidden="true"></div>
+<div id="pagefold" aria-hidden="true"><div id="pageback"></div></div>
 
 <div id="prog"></div>
 <header>
@@ -656,16 +671,53 @@ html.anim [data-r].in{opacity:1;transform:none}
     startReveal(); type();
     setTimeout(() => pop(art.clientWidth * .3, art.clientHeight * .25), 900);
   };
+  const back = document.getElementById("pageback"), foldEl = document.getElementById("pagefold"), shade = document.getElementById("pageshade");
+  let raf = 0;
+  const resetFold = () => {
+    cancelAnimationFrame(raf);
+    intro.style.clipPath = back.style.clipPath = back.style.background = shade.style.background = "";
+    foldEl.classList.remove("turn"); shade.classList.remove("turn");
+  };
+  // Peel the page: a 45° fold line sweeps from the bottom-right corner to the top-left.
+  // The part past the fold is reflected across it to form the flap lying on top.
+  const turnPage = () => {
+    const W = innerWidth, H = innerHeight, T = 1150, t0 = performance.now();
+    const R = [[0, 0], [W, 0], [W, H], [0, H]];
+    const clip = (c, keepBefore) => {
+      const out = [], d = ([x, y]) => c - x - y, inside = pt => keepBefore ? d(pt) >= 0 : d(pt) <= 0;
+      for (let i = 0; i < 4; i++) {
+        const A = R[i], B = R[(i + 1) % 4], ia = inside(A), ib = inside(B);
+        if (ia) out.push(A);
+        if (ia !== ib) { const t = d(A) / (d(A) - d(B)); out.push([A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]); }
+      }
+      return out;
+    };
+    const poly = pts => pts.length > 2 ? `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(",")})` : "polygon(0 0,0 0,0 0)";
+    const dots = "radial-gradient(rgba(0,0,0,.09) 1.6px,transparent 1.8px) 0 0/12px 12px";
+    foldEl.classList.add("turn"); shade.classList.add("turn");
+    const step = now => {
+      const p = Math.min(1, (now - t0) / T), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      const c = (W + H) * (1 - e), f = c / Math.SQRT2;
+      intro.style.clipPath = poly(clip(c, true));
+      back.style.clipPath = poly(clip(c, false).map(([x, y]) => [c - y, c - x]));
+      back.style.background = `${dots},linear-gradient(135deg,#d9ceae ${f - 700}px,#f7f0dc ${f - 260}px,#fffdf6 ${f - 40}px,#b4a885 ${f}px)`;
+      shade.style.background = `linear-gradient(135deg,rgba(0,0,0,0) ${f}px,rgba(0,0,0,.5) ${f}px,rgba(0,0,0,0) ${f + 170}px)`;
+      if (p < 1) raf = requestAnimationFrame(step);
+      else { intro.hidden = true; resetFold(); }
+    };
+    raf = requestAnimationFrame(step);
+  };
   const endIntro = () => {
     if (intro.classList.contains("out") || intro.hidden) return;
     timers.forEach(clearTimeout); timers = [];
     intro.classList.add("out");
     document.body.classList.remove("lock");
-    intro.hidden = true;
+    turnPage();
     afterIntro();
   };
   const playIntro = () => {
     intro.hidden = false; intro.classList.remove("go", "out", "ready");
+    resetFold();
     void intro.offsetWidth;
     intro.classList.add("go");
     document.body.classList.add("lock");
@@ -673,6 +725,7 @@ html.anim [data-r].in{opacity:1;transform:none}
   };
   const enter = document.getElementById("enter");
   enter.addEventListener("click", endIntro);
+  document.getElementById("curl").addEventListener("click", endIntro);
   document.getElementById("skip").addEventListener("click", endIntro);
   addEventListener("keydown", e => { if (e.key === "Escape" && !intro.hidden) endIntro(); });
 
