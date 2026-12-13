@@ -33,6 +33,7 @@ img{max-width:100%;display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes shake{0%,100%{translate:0 0}25%{translate:-8px 4px}50%{translate:6px -5px}75%{translate:-4px -3px}}
 /* ---------- progress + masthead ---------- */
+#prog{position:fixed;top:0;left:0;height:6px;width:100%;transform-origin:0 50%;scale:0 1;background:repeating-linear-gradient(90deg,#ef3b3b 0 18px,#ffd23f 18px 36px);z-index:30;border-bottom:2px solid #000}
 header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:5px solid var(--line)}
 .mast{max-width:1240px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .logo{font-family:Bangers,Impact,sans-serif;font-size:26px;text-decoration:none;background:var(--hr);color:#fff;padding:2px 12px;border:3px solid #000;rotate:-2deg;text-shadow:2px 2px 0 #000;transition:rotate .2s,scale .2s}
@@ -200,6 +201,7 @@ footer button{margin-top:12px;font-family:Bangers,Impact,sans-serif;font-size:20
 </head>
 <body>
 
+<div id="prog"></div>
 <header>
   <div class="mast">
     <a class="logo" href="#top">M. Ali Mubashir</a>
@@ -527,6 +529,11 @@ footer button{margin-top:12px;font-family:Bangers,Impact,sans-serif;font-size:20
   document.getElementById("lp").addEventListener("click", () => step(-1));
   document.getElementById("ln").addEventListener("click", () => step(1));
   logs.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } });
+
+  // scroll progress
+  const prog = document.getElementById("prog");
+  const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.scale = `${h > 0 ? Math.min(1, scrollY / h) : 0} 1`; };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
 }
 </script>
