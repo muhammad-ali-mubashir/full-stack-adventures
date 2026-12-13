@@ -197,6 +197,13 @@ footer .bang{font-size:clamp(30px,4vw,44px);color:#ffd23f}
 footer p{margin:6px 0 0;font-size:14px;opacity:.85}
 footer button{margin-top:12px;font-family:Bangers,Impact,sans-serif;font-size:20px;min-height:44px;padding:6px 16px;background:#ffd23f;color:#111;border:3px solid #fff;cursor:pointer}
 
+/* reveal-on-scroll (only when JS is running) */
+html.anim [data-r]{opacity:0;transform:translateY(46px) scale(.9);transition:opacity .55s ease-out,transform .65s cubic-bezier(.2,1.5,.4,1)}
+html.anim [data-r=left]{transform:translateX(-80px) rotate(-6deg)}
+html.anim [data-r=right]{transform:translateX(80px) rotate(6deg)}
+html.anim [data-r=zoom]{transform:scale(1.8) rotate(-8deg)}
+html.anim [data-r].in{opacity:1;transform:none}
+
 </style>
 </head>
 <body>
@@ -534,6 +541,29 @@ footer button{margin-top:12px;font-family:Bangers,Impact,sans-serif;font-size:20
   const prog = document.getElementById("prog");
   const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.scale = `${h > 0 ? Math.min(1, scrollY / h) : 0} 1`; };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // counters
+  const count = el => {
+    const n = +el.dataset.n, s = el.dataset.s || "", t0 = performance.now(), d = 1100;
+    const f = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(n * (1 - (1 - k) ** 3)) + s; if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  };
+
+
+  // reveal on scroll
+  let revealObs = null;
+  if (!reduce && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("anim");
+    revealObs = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      e.target.querySelectorAll("[data-n]").forEach(count);
+      if (e.target.matches("[data-n]")) count(e.target);
+      revealObs.unobserve(e.target);
+    }), { threshold: .15, rootMargin: "0px 0px -40px 0px" });
+  }
+  const startReveal = () => { if (revealObs) document.querySelectorAll("[data-r]").forEach(el => revealObs.observe(el)); };
+  startReveal();
 
 }
 </script>
