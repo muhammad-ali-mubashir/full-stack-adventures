@@ -77,6 +77,44 @@ nav a:hover,nav a:focus-visible{border-color:#000;background:var(--hy);color:#11
 .stat b{display:block;font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:clamp(44px,6vw,70px);line-height:1;color:var(--hr);-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000}
 .stat span{font-weight:700}
 
+/* section heads */
+.head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head h2{font-size:clamp(46px,7vw,88px);color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:5px 5px 0 #000}
+.cap{background:var(--hy);color:#111;border:3px solid #000;padding:6px 14px;font-weight:700;font-size:16px;box-shadow:4px 4px 0 #000;max-width:50ch;margin:0}
+
+/* missions */
+.missions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px}
+.mission{padding:56px 22px 22px}
+.lg{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#111;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:6px 12px;margin-bottom:14px;min-height:54px;rotate:-1.5deg}
+.lg img{height:38px;width:auto;max-width:210px}
+.lg i{font-style:normal;flex:none;width:40px;height:40px;border-radius:50%;border:3px solid #000;display:grid;place-items:center;font-family:Bangers,Impact,sans-serif;font-size:20px;color:#fff;text-shadow:1.5px 1.5px 0 #000}
+.lg b{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:24px;line-height:1}
+.panel:hover .lg{animation:shake .35s 1}
+.mission.boss{background:#ffd23f;color:#111}
+.mission.boss .org{color:#c0201f}
+.mission.boss .date{background:#111;color:#ffd23f}
+.mission.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;padding:60px 26px 26px}
+.missions .mission:nth-child(2){rotate:-.8deg}.missions .mission:nth-child(3){rotate:.7deg}.missions .mission:nth-child(4){rotate:-.5deg}.missions .mission:nth-child(5){rotate:.6deg}
+.date{position:absolute;top:-4px;left:-4px;background:var(--hy);color:#111;border:4px solid #000;padding:4px 12px;font-weight:700;font-size:15px}
+.boom{position:absolute;top:-34px;right:-14px;width:118px;height:92px;display:grid;place-items:center;font-family:Bangers,Impact,sans-serif;font-size:26px;color:#fff;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000;rotate:8deg;z-index:2}
+.boom svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.panel:hover .boom{animation:shake .35s 2}
+.mission h3,.file h3{font-size:clamp(30px,3.2vw,40px);margin-bottom:4px}
+.org{font-weight:700;font-size:18px;color:var(--red-ink);margin-bottom:12px}
+.mission ul.pts,.file ul.pts{margin:0 0 14px;padding-left:20px}
+.pts li{margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{border:2.5px solid #000;padding:3px 10px;font-weight:700;font-size:15px;background:var(--hc);color:#111;transition:rotate .15s,scale .15s}
+.tags li:hover{rotate:-4deg;scale:1.08}
+.shots{display:grid;gap:14px;align-content:start}
+figure{margin:0}
+.ph{border:4px solid #000;box-shadow:6px 6px 0 #000;overflow:hidden;background:#000}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ph:hover img{transform:scale(1.07)}
+figcaption{font-weight:700;font-size:14px;background:#fff;color:#111;border:3px solid #000;border-top:0;padding:4px 10px;display:inline-block;margin-left:10px}
+.shots .ph:first-child{aspect-ratio:1/1}
+.shots .ph.wide{aspect-ratio:16/10}
+
 </style>
 </head>
 <body>
@@ -132,6 +170,60 @@ nav a:hover,nav a:focus-visible{border-color:#000;background:var(--hy);color:#11
       </div>
     </div>
   </section>
+
+  <section class="band cy dots" id="missions">
+    <div>
+      <div class="head" data-r="left">
+        <h2>Industry missions</h2>
+        <p class="cap">A company of my own, plus fintech, humanitarian and geoscience AI teams: five missions, five kinds of problems.</p>
+      </div>
+      <div class="missions" id="ms"></div>
+    </div>
+  </section>
 </main>
+<script>
+{
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const burst = col => `<svg viewBox="0 0 110 86" aria-hidden="true"><polygon points="55,2 66,24 92,8 84,34 108,40 84,52 98,78 70,66 58,84 46,64 18,80 26,54 2,44 26,32 16,8 44,22" fill="${col}" stroke="#000" stroke-width="4" stroke-linejoin="round"/></svg>`;
+  const tags = a => `<ul class="tags">${a.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  const pts = a => `<ul class="pts">${a.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+
+  const MISSIONS = [
+    { date: "Jun – Aug 2026", sfx: "KA-CHUNK!", col: "#ef3b3b", role: "AI Engineer", org: "LMKR", big: true, logo: { img: "media/logo-lmkr.png", name: "LMKR", label: true },
+      pts: ["Built “Whisper Well”, a pipeline that digitises scanned legacy well logs into structured LAS data, combining computer vision, OCR and U-Net segmentation to extract curve traces, grid geometry and header metadata from degraded images.",
+            "Added Vision Language Models to read annotations, depth scales and track labels that rule-based extraction cannot resolve, and validated the output against digitised ground truth.",
+            "The result: an automated workflow that recovers decades of inaccessible subsurface data for reservoir analysis and modern geoscience interpretation."],
+      tags: ["Computer vision", "OCR", "U-Net", "Vision Language Models", "LAS data"] },
+    { date: "Present", sfx: "BOSS MOVE!", col: "#ef3b3b", role: "Founder & CEO", org: "Norvane · Shepparton, Australia", boss: true,
+      logo: { img: "media/logo-norvane.png", name: "Norvane", label: true },
+      pts: ["Founded Norvane, a services-based IT company operating out of Shepparton, Australia.",
+            "Run the whole loop as CEO: finding clients, scoping their problems, and leading delivery of the software that solves them.",
+            "Building the company across two continents while finishing a CS degree in Islamabad."],
+      tags: ["Founder", "IT services", "Client delivery", "Australia"] },
+    { date: "May – Jul 2025", sfx: "BAM!", col: "#1fb5e9", role: "Full-Stack Development Intern", org: "MBMalik Technologies", logo: { ini: "MB", name: "MBMalik Technologies", col: "#ef3b3b" },
+      pts: ["Built React.js and React Native front ends on Supabase for real-time data and authentication.", "Connected them to FastAPI microservices for scalable full-stack pipelines."],
+      tags: ["React", "React Native", "Supabase", "FastAPI"] },
+    { date: "Jul – Sep 2024", sfx: "KRAK!", col: "#ef3b3b", role: "Backend Development Intern", org: "Mercy Corps", logo: { img: "media/logo-mercycorps.png", name: "Mercy Corps" },
+      pts: ["Built and deployed Spring Boot and FastAPI services for Mercy Corps' app in Pakistan.", "Designed RESTful APIs and worked across distributed teams."],
+      tags: ["Spring Boot", "FastAPI", "REST APIs"] },
+    { date: "Summer 2024", sfx: "KA-CHING!", col: "#1fb5e9", role: "Backend Developer", org: "Easypaisa", logo: { img: "media/logo-easypaisa.png", name: "Easypaisa" },
+      pts: ["Backend development at Easypaisa, one of Pakistan's largest digital payments and mobile wallet platforms."],
+      tags: ["Backend", "Fintech", "Payments"] }
+  ];
+
+  const logo = l => l.img
+    ? `<div class="lg"><img src="${esc(l.img)}" alt="${esc(l.name)} logo">${l.label ? `<b>${esc(l.name)}</b>` : ""}</div>`
+    : `<div class="lg" aria-hidden="true"><i style="background:${esc(l.col)}">${esc(l.ini)}</i><b>${esc(l.name)}</b></div>`;
+  document.getElementById("ms").innerHTML = MISSIONS.map((m, i) => {
+    const body = `<span class="date">${esc(m.date)}</span><span class="boom" aria-hidden="true">${burst(m.col)}${esc(m.sfx)}</span>
+      <div>${logo(m.logo)}<h3>${esc(m.role)}</h3><div class="org">${esc(m.org)}</div>${pts(m.pts)}${tags(m.tags)}</div>`;
+    const shots = m.big ? `<div class="shots">
+        <figure><div class="ph"><img src="media/presenting.jpg" alt="Ali presenting vision language model techniques for well logs at LMKR" loading="lazy"></div><figcaption>Presenting the VLM approach</figcaption></figure>
+      </div>` : "";
+    return `<article class="panel mission${m.big ? " big" : ""}${m.boss ? " boss" : ""}" data-r="${i % 2 ? "right" : "left"}">${body}${shots}</article>`;
+  }).join("");
+}
+</script>
 </body>
 </html>
