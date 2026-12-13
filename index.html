@@ -30,9 +30,34 @@ img{max-width:100%;display:block}
 .panel:hover{translate:-4px -4px;box-shadow:12px 12px 0 var(--shadow)}
 .outline{color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:5px 5px 0 #000}
 
+/* ---------- progress + masthead ---------- */
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:5px solid var(--line)}
+.mast{max-width:1240px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:Bangers,Impact,sans-serif;font-size:26px;text-decoration:none;background:var(--hr);color:#fff;padding:2px 12px;border:3px solid #000;rotate:-2deg;text-shadow:2px 2px 0 #000;transition:rotate .2s,scale .2s}
+.logo:hover{rotate:2deg;scale:1.06}
+.issue{font-size:14px;font-weight:700;opacity:.8}
+nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;font-family:Bangers,Impact,sans-serif;font-size:20px;text-decoration:none;padding:8px 11px;min-height:44px;display:flex;align-items:center;border:3px solid transparent;transition:rotate .15s,background .15s}
+nav a:hover,nav a:focus-visible{border-color:#000;background:var(--hy);color:#111;outline:none;rotate:-3deg}
+
 </style>
 </head>
 <body>
+
+<header>
+  <div class="mast">
+    <a class="logo" href="#top">M. Ali Mubashir</a>
+    <span class="issue">Issue #1 · December 2026</span>
+    <nav aria-label="Sections">
+      <a href="#missions">Missions</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#wins">Wins</a>
+      <a href="#powers">Powers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
 <main id="top">
 </main>
