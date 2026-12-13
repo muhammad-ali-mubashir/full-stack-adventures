@@ -30,6 +30,8 @@ img{max-width:100%;display:block}
 .panel:hover{translate:-4px -4px;box-shadow:12px 12px 0 var(--shadow)}
 .outline{color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:5px 5px 0 #000}
 
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{0%,100%{translate:0 0}25%{translate:-8px 4px}50%{translate:6px -5px}75%{translate:-4px -3px}}
 /* ---------- progress + masthead ---------- */
 header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:5px solid var(--line)}
 .mast{max-width:1240px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
@@ -39,6 +41,36 @@ header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:5p
 nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;font-family:Bangers,Impact,sans-serif;font-size:20px;text-decoration:none;padding:8px 11px;min-height:44px;display:flex;align-items:center;border:3px solid transparent;transition:rotate .15s,background .15s}
 nav a:hover,nav a:focus-visible{border-color:#000;background:var(--hy);color:#111;outline:none;rotate:-3deg}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cover-tag{display:inline-block;background:#111;color:var(--hy);font-family:Bangers,Impact,sans-serif;font-size:20px;padding:4px 12px;rotate:-1.5deg;margin-bottom:14px}
+.hero h1{font-size:clamp(54px,7.2vw,104px);color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:6px 6px 0 #000;rotate:-2deg;margin-bottom:12px}
+.hero h1 span{color:var(--hr);display:block}
+.role{font-family:Bangers,Impact,sans-serif;font-size:clamp(22px,2.8vw,32px);background:var(--paper);display:inline-block;padding:6px 14px;border:4px solid #000;box-shadow:5px 5px 0 #000;rotate:1deg;margin:6px 0 24px}
+.bubble{position:relative;background:#fff;color:#111;border:4px solid #000;border-radius:28px;padding:18px 22px;font-size:clamp(17px,1.8vw,20px);font-weight:700;max-width:540px;box-shadow:6px 6px 0 #000;min-height:5.6em;margin:0}
+.bubble::after{content:"";position:absolute;left:46px;bottom:-26px;border:14px solid transparent;border-top:20px solid #000}
+.bubble::before{content:"";position:absolute;left:50px;bottom:-15px;border:10px solid transparent;border-top:15px solid #fff;z-index:1}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+.btn{font-family:Bangers,Impact,sans-serif;font-size:24px;text-decoration:none;padding:10px 22px;min-height:48px;display:inline-flex;align-items:center;border:4px solid #000;box-shadow:5px 5px 0 #000;transition:translate .12s,box-shadow .12s,rotate .12s;color:#111;background:#fff;cursor:pointer}
+.btn.hot{background:var(--hr);color:#fff;text-shadow:2px 2px 0 #000}
+.btn:hover,.btn:focus-visible{translate:-3px -3px;box-shadow:8px 8px 0 #000;outline:none;rotate:-1.5deg}
+.btn:active{translate:3px 3px;box-shadow:2px 2px 0 #000}
+.art{position:relative;aspect-ratio:4/4.6;border:5px solid #000;box-shadow:10px 10px 0 #000;overflow:hidden;background:#ffd23f;cursor:crosshair}
+.art .sun{position:absolute;inset:-60%;background:repeating-conic-gradient(#ffe27a 0 7deg,#ffd23f 7deg 14deg);animation:spin 40s linear infinite}
+.art .ring{position:absolute;left:50%;top:56%;width:78%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#ef3b3b;border:5px solid #000;box-shadow:inset -18px -18px 0 rgba(0,0,0,.18)}
+.art .ring::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(rgba(0,0,0,.25) 1.6px,transparent 1.9px) 0 0/11px 11px}
+.art .me{position:absolute;left:50%;bottom:0;width:72%;translate:-50% 0;z-index:2;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.art .speed{position:absolute;inset:0;z-index:1}
+.tagbox{position:absolute;z-index:3;font-weight:700;font-size:15px;background:#fff;color:#111;border:3px solid #000;padding:5px 10px;box-shadow:4px 4px 0 #000}
+.tagbox.t1{left:12px;top:12px;background:#ffd23f;rotate:-3deg}
+.tagbox.t2{right:12px;top:30%;rotate:4deg;animation:wig 3s ease-in-out infinite}
+.tagbox.t3{left:12px;top:46%;rotate:-4deg;background:#1fb5e9;animation:wig 3.4s ease-in-out .6s infinite}
+@keyframes wig{50%{rotate:0deg;translate:0 -6px}}
+.pow{position:absolute;right:-8px;bottom:18%;z-index:4;width:132px;height:110px;display:grid;place-items:center;font-family:Bangers,Impact,sans-serif;font-size:36px;color:#fff;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000;animation:throb 1.6s ease-in-out infinite}
+.pow svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+@keyframes throb{50%{scale:1.12;rotate:-6deg}}
 
 </style>
 </head>
@@ -60,6 +92,35 @@ nav a:hover,nav a:focus-visible{border-color:#000;background:var(--hy);color:#11
 </header>
 
 <main id="top">
+  <section class="band yel dots">
+    <div>
+      <div class="hero">
+        <div>
+          <div class="cover-tag" data-r="left">The full-stack adventures of</div>
+          <h1 data-r="zoom">M. Ali <span>Mubashir!</span></h1>
+          <div class="role" data-r="right">AI engineer · Full-stack developer · Researcher</div>
+          <p class="bubble" id="bubble" data-r>I'm a problem solver. I build AI for med-tech and climate resilience: helping clinicians understand children's behaviour, and warning farmers before floods arrive. Final-year CS at NUST, graduating June 2027.</p>
+          <div class="ctas" data-r>
+            <a class="btn hot" href="#missions">Read the missions</a>
+            <a class="btn" href="#contact">Hire this hero</a>
+          </div>
+        </div>
+        <div data-r="right">
+          <div class="art" id="art" role="img" aria-label="Portrait of M. Ali Mubashir in a comic panel with a starburst behind him">
+            <div class="sun"></div>
+            <svg class="speed" viewBox="0 0 400 460" preserveAspectRatio="none" aria-hidden="true"><g stroke="#000" stroke-width="3" stroke-linecap="round" opacity=".5"><line x1="10" y1="380" x2="80" y2="350"/><line x1="16" y1="420" x2="96" y2="396"/><line x1="320" y1="360" x2="392" y2="390"/><line x1="300" y1="330" x2="390" y2="342"/></g></svg>
+            <div class="ring"></div>
+            <img class="me" src="media/portrait.webp" alt="M. Ali Mubashir smiling, wearing a brown polo shirt">
+            <span class="tagbox t1">Final-year CS @ NUST</span>
+            <span class="tagbox t2">Computer vision</span>
+            <span class="tagbox t3">Full-stack</span>
+            <span class="pow" aria-hidden="true"><svg viewBox="0 0 132 110"><polygon points="66,2 80,30 112,10 102,42 130,52 100,66 116,100 84,84 68,108 54,82 20,102 30,68 2,56 30,40 18,10 52,28" fill="#ef3b3b" stroke="#000" stroke-width="5" stroke-linejoin="round"/></svg>POW!</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
 </main>
 </body>
 </html>
